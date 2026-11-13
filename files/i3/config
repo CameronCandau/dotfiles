@@ -1,0 +1,257 @@
+### Variables for settings ###
+set $mod	Mod4 
+set $alt	Mod1
+set $smod	Shift
+set $wm_setting_font	pango:Hack, Semibold 11
+set $wm_setting_gap_width	10
+set $wm_setting_gap_heigth	10
+set $wm_setting_border_size	1
+set $wm_setting_key_left	h
+set $wm_setting_key_down	j
+set $wm_setting_key_up	k
+set $wm_setting_key_right	l
+
+set $wm_setting_app_terminal      	  xfce4-terminal
+set $wm_setting_app_launcher      	  rofi -show combi
+set $wm_setting_app_browser		firefox
+
+# Catppuccin Mocha for i3: https://github.com/catppuccin/i3/blob/main/themes/catppuccin-mocha
+set $rosewater #f5e0dc
+set $flamingo #f2cdcd
+set $pink #f5c2e7
+set $mauve #cba6f7
+set $red #f38ba8
+set $maroon #eba0ac
+set $peach #fab387
+set $yellow #f9e2af
+set $green #a6e3a1
+set $teal #94e2d5
+set $sky #89dceb
+set $sapphire #74c7ec
+set $blue #89b4fa
+set $lavender #b4befe
+set $text #cdd6f4
+set $subtext1 #bac2de
+set $subtext0 #a6adc8
+set $overlay2 #9399b2
+set $overlay1 #7f849c
+set $overlay0 #6c7086
+set $surface2 #585b70
+set $surface1 #45475a
+set $surface0 #313244
+set $base #1e1e2e
+set $mantle #181825
+set $crust #11111b
+
+set $wm_color_border_active_bg       ff69b4 
+set $wm_color_border_active_fg       #8a2be2 
+set $wm_color_border_inactive_bg     #8a2be2
+set $wm_color_border_inactive_fg     #dda0dd 
+set $wm_color_background             #2e0854
+
+set $bar_setting_position            bottom
+set $bar_setting_mode                dock
+set $bar_setting_font                pango:Hack, Semibold 10
+set $bar_setting_separator           " - "
+set $bar_setting_statusCommand       i3status
+
+set $bar_setting_trayoutput          full
+
+set $bar_color_background            #2e0854 
+set $bar_color_foreground            #dda0dd
+set $bar_color_statusline            #ffb6c1 
+set $bar_color_separator             #ffb6c1
+
+# For the focused workspace
+set $bar_color_workspace_focused_bg  #ff69b4 
+set $bar_color_workspace_focused_fg  #ffffff 
+
+# For active but not focused workspaces (such as shown but not active on other monitor)
+set $bar_color_workspace_active_bg   #ffb6c1 
+set $bar_color_workspace_active_fg   #ffffff 
+
+set $bar_color_workspace_inactive_bg #8a2be2 
+set $bar_color_workspace_inactive_fg #ffffff 
+
+set $bar_color_workspace_urgent_bg   #ff1493 
+set $bar_color_workspace_urgent_fg   #ffffff 
+
+
+
+# Prevents focus from wrapping around when you reach the end of the workspace list
+focus_wrapping no
+
+### STARTUP ###
+
+# Load a host-local monitor layout if Arandr has saved one.
+exec_always --no-startup-id sh -c '[ -x "$HOME/.screenlayout/default.sh" ] && "$HOME/.screenlayout/default.sh"'
+
+# Display Wallpaper
+exec_always feh --bg-fill --randomize ~/.config/wallpapers/* --no-startup-id
+
+# Start nm-applet for network control
+exec_always nm-applet
+
+# Required to be able to copy screenshots to clipboard
+exec_always nohup flameshot &
+
+# Copy-paste between host and guest in a VM
+exec --no-startup-id sh -c 'command -v spice-vdagent >/dev/null 2>&1 && { pgrep -x spice-vdagent >/dev/null || exec spice-vdagent; }'
+
+
+### Applications ###
+bindsym $mod+t exec $wm_setting_app_terminal 
+
+bindsym $mod+d exec $wm_setting_app_launcher
+
+bindsym $mod+b exec $wm_setting_app_browser
+
+# Take screenshot
+bindsym $mod+$smod+s exec flameshot gui
+
+# Control the next tiled split orientation explicitly.
+bindsym $mod+v split v
+bindsym $mod+$smod+v split h
+
+# Kill a running process using rofi
+bindsym $mod+s exec ~/.config/i3/scripts/rofi-kill-process.sh
+
+### WORKSPACES ###
+set $ws1  "1"
+set $ws2  "2"
+set $ws3  "3"
+set $ws4  "4"
+set $ws5  "5"
+set $ws6  "6"
+set $ws7  "7"
+set $ws8  "8"
+set $ws9  "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace $ws1; 
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6 
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+# Move focused container to workspace n
+bindsym $mod+$smod+1 move container to workspace $ws1; workspace $ws1;
+bindsym $mod+$smod+2 move container to workspace $ws2; workspace $ws2;
+bindsym $mod+$smod+3 move container to workspace $ws3; workspace $ws3;
+bindsym $mod+$smod+4 move container to workspace $ws4; workspace $ws4;
+bindsym $mod+$smod+5 move container to workspace $ws5; workspace $ws5;
+bindsym $mod+$smod+6 move container to workspace $ws6; workspace $ws6;
+bindsym $mod+$smod+7 move container to workspace $ws7; workspace $ws7;
+bindsym $mod+$smod+8 move container to workspace $ws8;	workspace $ws8;
+bindsym $mod+$smod+9 move container to workspace $ws9; workspace $ws9;
+bindsym $mod+$smod+0 move container to workspace $ws10; workspace $ws10;
+
+### Window sizes and positions ###
+
+# Change focus
+bindsym $mod+$wm_setting_key_left        focus left
+bindsym $mod+$wm_setting_key_down        focus down
+bindsym $mod+$wm_setting_key_up          focus up
+bindsym $mod+$wm_setting_key_right       focus right
+
+
+# Resize window (you can also use the mouse for that)
+mode "modify" {
+	bindsym $smod+$wm_setting_key_left  resize shrink width 10 px or 10 ppt
+	bindsym $smod+$wm_setting_key_down  resize grow height 10 px or 10 ppt
+	bindsym $smod+$wm_setting_key_up    resize shrink height 10 px or 10 ppt
+	bindsym $smod+$wm_setting_key_right resize grow width 10 px or 10 ppt
+
+#	Resize the gap width and height
+	bindsym $smod+$wm_setting_key_left  gaps horizontal minus 5
+	bindsym $smod+$wm_setting_key_down  gaps horizontal plus 5
+	bindsym $smod+$wm_setting_key_up    gaps vertical minus 5
+	bindsym $smod+$wm_setting_key_right gaps vertical plus 5
+
+	# Move focused window
+	bindsym $wm_setting_key_left  move left
+	bindsym $wm_setting_key_down  move down
+	bindsym $wm_setting_key_up    move up
+	bindsym $wm_setting_key_right move right
+
+#	Back to normal: Enter or Escape
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+
+bindsym $mod+Return mode "modify"
+
+### Gaps ###
+gaps horizontal $wm_setting_gap_width
+gaps vertical   $wm_setting_gap_heigth
+smart_gaps on
+
+### Borders ###
+default_border pixel $wm_setting_border_size
+default_floating_border pixel $wm_setting_border_size
+smart_borders on
+
+### Colors ###
+# target                 title     bg    text   indicator  border
+client.focused           $lavender $base $text  $rosewater $lavender
+client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
+client.unfocused         $overlay0 $base $text  $rosewater $overlay0
+client.urgent            $peach    $base $peach $overlay0  $peach
+client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
+client.background        $base
+
+# bar
+bar {
+position         $bar_setting_position
+mode             $bar_setting_mode
+font             $bar_setting_font
+separator_symbol $bar_setting_separator
+status_command   $bar_setting_statusCommand
+tray_output      $bar_setting_trayoutput
+  colors {
+    background         $base
+    statusline         $text
+    focused_statusline $text
+    focused_separator  $base
+
+    # target           border bg        text
+    focused_workspace  $base  $mauve    $crust
+    active_workspace   $base  $surface2 $text
+    inactive_workspace $base  $base     $text
+    urgent_workspace   $base  $red      $crust
+  }
+  workspace_buttons yes
+}
+
+bindsym $mod+$alt+b exec --no-startup-id i3-msg bar mode toggle
+
+
+### Miscellaneous settings ###
+# Set the font used for titlebars (which are hidden here)
+font $wm_setting_font
+
+# Use Mouse+$mod to drag floating windows to their wanted position
+floating_modifier $mod
+
+# Enter fullscreen mode for the focused window
+bindsym $mod+$smod+m fullscreen toggle
+
+# Toggle between tiling and floating
+# bindsym $mod+$smod+f floating toggle
+
+# Kill the focused window
+bindsym $mod+BackSpace kill
+
+# Restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+$smod+u restart
+
+# Power menu (F13)
+bindsym XF86Tools exec ~/.config/i3/scripts/rofi-power.sh
+
+# Exit i3 (logs you out of your X session)
+bindsym $mod+$smod+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"

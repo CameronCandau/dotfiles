@@ -1,0 +1,23 @@
+[Configuration]
+ColorBold=#f5e0dc
+ColorBoldUseDefault=FALSE
+ColorCursor=#f5e0dc
+ColorCursorUseDefault=FALSE
+ColorForeground=#cdd6f4
+ColorBackground=#1e1e2e
+ColorPalette=#45475a;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#f5c2e7;#94e2d5;#bac2de;#585b70;#f38ba8;#a6e3a1;#f9e2af;#89b4fa;#f5c2e7;#94e2d5;#a6adc8
+ColorSelection=#585b70
+ColorSelectionUseDefault=FALSE
+FontName=Hack Nerd Font Mono 14
+FontUseSystem=FALSE
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscConfirmClose=TRUE
+MiscCursorBlinks=FALSE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_BLOCK
+MiscDefaultGeometry=120x34
+MiscMenubarDefault=FALSE
+MiscMouseAutohide=FALSE
+MiscShowRelaunchDialog=FALSE
+MiscToolbarDefault=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
