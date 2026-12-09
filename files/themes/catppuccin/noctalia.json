@@ -422,9 +422,9 @@
     "performanceModeDisabled": "",
     "performanceModeEnabled": "",
     "screenLock": "",
-    "screenUnlock": "wlsunset -T 3001 -t 3000",
+    "screenUnlock": "",
     "session": "",
-    "startup": "wlsunset -T 3001 -t 3000",
+    "startup": "",
     "wallpaperChange": ""
   },
   "idle": {
@@ -469,12 +469,12 @@
   },
   "nightLight": {
     "autoSchedule": false,
-    "dayTemp": "3000",
+    "dayTemp": "3001",
     "enabled": true,
     "forced": true,
     "manualSunrise": "06:30",
     "manualSunset": "18:30",
-    "nightTemp": "3001"
+    "nightTemp": "3000"
   },
   "noctaliaPerformance": {
     "disableDesktopWidgets": true,
