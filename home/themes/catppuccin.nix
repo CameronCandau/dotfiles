@@ -52,6 +52,7 @@ in {
     GTK_THEME = "catppuccin-mocha-blue-standard";
   };
   home.pointerCursor = {
+    enable = true;
     name = "Bibata-Modern-Ice";
     package = pkgs."bibata-cursors";
     size = 24;

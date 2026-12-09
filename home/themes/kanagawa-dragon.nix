@@ -104,6 +104,7 @@ in {
 
   home.sessionVariables.GTK_THEME = "Kanagawa-Dark-Dragon";
   home.pointerCursor = {
+    enable = true;
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
     size = 24;
