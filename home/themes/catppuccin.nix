@@ -267,8 +267,8 @@ in {
     }
   '';
 
-  home.file.".config/noctalia/settings.json".source = noctaliaSettingsFile;
-  home.activation.ensureNoctaliaSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    install -Dm644 ${noctaliaSettingsFile} "$HOME/.config/noctalia/settings.json"
+  # Noctalia rewrites this file, so install a writable copy after Home Manager unlinks old files.
+  home.activation.ensureNoctaliaSettings = lib.hm.dag.entryBetween ["reloadSystemd"] ["linkGeneration"] ''
+    run install -Dm644 ${noctaliaSettingsFile} "$HOME/.config/noctalia/settings.json"
   '';
 }
