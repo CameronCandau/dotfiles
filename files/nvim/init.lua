@@ -14,6 +14,16 @@ vim.opt.grepformat = '%f:%l:%c:%m'
 vim.opt.autocomplete = true
 vim.opt.complete:append('o')
 
+local picker = require('fzf-lua')
+picker.setup({
+  files = { cmd = "rg --files --hidden --glob '!.git'" },
+  grep = {
+    rg_opts = "--column --line-number --no-heading --color=always --smart-case --hidden --glob '!.git' -e",
+  },
+})
+vim.keymap.set('n', '<Space>sf', picker.files, { desc = 'Search files' })
+vim.keymap.set('n', '<Space>sg', picker.live_grep, { desc = 'Search file contents' })
+
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(event)
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {

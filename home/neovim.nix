@@ -6,7 +6,8 @@
     vimAlias = true;
     withRuby = false;
     withPython3 = false;
-    extraPackages = [pkgs.ripgrep];
+    plugins = [pkgs.vimPlugins.fzf-lua];
+    extraPackages = [pkgs.fzf pkgs.ripgrep];
     initLua = ''
       vim.lsp.config('nixd', {
         cmd = { '${pkgs.nixd}/bin/nixd' },
