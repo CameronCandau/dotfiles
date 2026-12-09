@@ -14,8 +14,8 @@ layout belong in a separate private deployment flake.
 - `homeModules.desktop`: compatibility bundle containing the base and Catppuccin theme
 - `homeModules.firefox`: Firefox and a native profile-manager launcher
 - `lib.firefoxProfileDefaults`: reusable profile settings, CSS, and search defaults
-- `homeModules.cli`: Bash, Git defaults, Helix, Neovim, tmux, Yazi, and related CLI tools
-- `homeModules.{sharedCli,helix,neovim,tmux}`: CLI layers for selective use
+- `homeModules.cli`: Bash, Git defaults, Neovim, tmux, Yazi, and related CLI tools
+- `homeModules.{sharedCli,neovim,tmux}`: CLI layers for selective use
 - Existing i3, X11, and Wayland examples remain available individually
 
 There is deliberately no default or complete-host module. A private flake

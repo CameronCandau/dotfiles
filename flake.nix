@@ -44,7 +44,6 @@
     homeModules = {
       cli = import ./home/core.nix;
       sharedCli = import ./home/shared-cli.nix;
-      helix = import ./home/helix.nix;
       neovim = import ./home/neovim.nix;
       tmux = import ./home/tmux.nix;
       x11Userland = import ./home/x11-userland.nix;

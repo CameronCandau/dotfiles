@@ -43,7 +43,6 @@
     };
   };
 in {
-  programs.helix.settings.theme = "kanagawa-dragon";
   programs.starship.settings = {
     palette = lib.mkForce "kanagawa_dragon";
     palettes.kanagawa_dragon = {

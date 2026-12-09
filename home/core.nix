@@ -1,7 +1,6 @@
 {...}: {
   imports = [
     ./shared-cli.nix
-    ./helix.nix
     ./neovim.nix
     ./tmux.nix
   ];

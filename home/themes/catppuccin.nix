@@ -13,7 +13,6 @@
     };
   noctaliaSettingsFile = pkgs.writeText "noctalia-settings.json" (builtins.toJSON noctaliaSettings);
 in {
-  programs.helix.settings.theme = "catppuccin_mocha";
   programs.starship.settings.palette = lib.mkForce "catppuccin_mocha";
   programs.tmux.extraConfig = lib.mkAfter ''
     set -g status-style "bg=#1e1e2e,fg=#a6adc8"
