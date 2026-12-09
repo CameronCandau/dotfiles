@@ -144,7 +144,7 @@ in {
     ".config/fuzzel/fuzzel.ini".source = ../../files/themes/kanagawa-dragon/fuzzel.ini;
     ".config/rofi/config.rasi".source = ../../files/themes/kanagawa-dragon/rofi/config.rasi;
     ".config/rofi/kanagawa-dragon.rasi".source = ../../files/themes/kanagawa-dragon/rofi/kanagawa-dragon.rasi;
-    ".config/noctalia/colorschemes/Kanagawa-Dragon/Kanagawa-Dragon.json".source = ../../files/themes/kanagawa-dragon/noctalia.json;
+    ".config/noctalia/palettes/Kanagawa-Dragon.json".source = ../../files/themes/kanagawa-dragon/noctalia.json;
     ".config/kdeglobals".text = ''
       [General]
       ColorScheme=BreezeDark
@@ -212,25 +212,13 @@ in {
     '';
   };
 
-  home.activation.kanagawaDragonNoctaliaSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    settings="$HOME/.config/noctalia/settings.json"
-    install -d "$(dirname "$settings")"
-    if [[ -f "$settings" ]]; then
-      source="$settings"
-    else
-      source=${pkgs.writeText "noctalia-empty-settings.json" "{}"}
-    fi
-    ${pkgs.jq}/bin/jq \
-      '.colorSchemes = ((.colorSchemes // {}) + {
-        darkMode: true,
-        predefinedScheme: "Kanagawa-Dragon",
-        schedulingMode: "off",
-        syncGsettings: true,
-        useWallpaperColors: false
-      })' \
-      "$source" > "$settings.new"
-    mv "$settings.new" "$settings"
-  '';
+  xdg.configFile."noctalia/theme.toml".source = (pkgs.formats.toml {}).generate "noctalia-kanagawa.toml" {
+    theme = {
+      mode = "dark";
+      source = "custom";
+      custom_palette = "Kanagawa-Dragon";
+    };
+  };
 
   home.packages = [pkgs.nerd-fonts.hack];
 }

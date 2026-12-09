@@ -1,14 +1,10 @@
-{inputs}: {
+{
   config,
+  lib,
   pkgs,
   ...
-}: let
-  noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in {
-  programs.noctalia-shell = {
-    enable = true;
-    package = noctaliaPackage;
-  };
+}: {
+  programs.niri.package = lib.mkDefault pkgs.niri;
 
   programs.niri.settings = {
     input = {
@@ -58,6 +54,7 @@ in {
   };
 
   home.packages = with pkgs; [
+    noctalia
     foot
     fuzzel
     rofi

@@ -3,16 +3,7 @@
   lib,
   pkgs,
   ...
-}: let
-  noctaliaSettings =
-    lib.recursiveUpdate
-    (builtins.fromJSON (builtins.readFile ../../files/themes/catppuccin/noctalia.json))
-    {
-      general.avatarImage = "${config.home.homeDirectory}/.face";
-      wallpaper.directory = "${config.home.homeDirectory}/Pictures/Wallpapers";
-    };
-  noctaliaSettingsFile = pkgs.writeText "noctalia-settings.json" (builtins.toJSON noctaliaSettings);
-in {
+}: {
   programs.starship.settings.palette = lib.mkForce "catppuccin_mocha";
   programs.tmux.extraConfig = lib.mkAfter ''
     set -g status-style "bg=#1e1e2e,fg=#a6adc8"
@@ -170,105 +161,26 @@ in {
   '';
 
   home.packages = [pkgs.nerd-fonts.hack];
-  home.file.".config/noctalia/colorschemes/Catppuccin/Catppuccin.json".text = ''
-    {
-      "dark": {
-        "mPrimary": "#cba6f7",
-        "mOnPrimary": "#1e1e2e",
-        "mSecondary": "#89b4fa",
-        "mOnSecondary": "#1e1e2e",
-        "mTertiary": "#f9e2af",
-        "mOnTertiary": "#1e1e2e",
-        "mError": "#f38ba8",
-        "mOnError": "#1e1e2e",
-        "mSurface": "#1e1e2e",
-        "mOnSurface": "#cdd6f4",
-        "mHover": "#313244",
-        "mOnHover": "#cdd6f4",
-        "mSurfaceVariant": "#313244",
-        "mOnSurfaceVariant": "#bac2de",
-        "mOutline": "#45475a",
-        "mShadow": "#11111b",
-        "terminal": {
-          "background": "#1e1e2e",
-          "foreground": "#cdd6f4",
-          "cursor": "#cdd6f4",
-          "cursorText": "#1e1e2e",
-          "selectionBackground": "#cdd6f4",
-          "selectionForeground": "#1e1e2e",
-          "normal": {
-            "black": "#45475a",
-            "red": "#f38ba8",
-            "green": "#a6e3a1",
-            "yellow": "#f9e2af",
-            "blue": "#89b4fa",
-            "magenta": "#cba6f7",
-            "cyan": "#94e2d5",
-            "white": "#bac2de"
-          },
-          "bright": {
-            "black": "#585b70",
-            "red": "#f38ba8",
-            "green": "#a6e3a1",
-            "yellow": "#f9e2af",
-            "blue": "#89b4fa",
-            "magenta": "#cba6f7",
-            "cyan": "#94e2d5",
-            "white": "#cdd6f4"
-          }
-        }
-      },
-      "light": {
-        "mPrimary": "#8839ef",
-        "mOnPrimary": "#eff1f5",
-        "mSecondary": "#1e66f5",
-        "mOnSecondary": "#eff1f5",
-        "mTertiary": "#df8e1d",
-        "mOnTertiary": "#eff1f5",
-        "mError": "#d20f39",
-        "mOnError": "#eff1f5",
-        "mSurface": "#eff1f5",
-        "mOnSurface": "#4c4f69",
-        "mHover": "#e6e9ef",
-        "mOnHover": "#4c4f69",
-        "mSurfaceVariant": "#e6e9ef",
-        "mOnSurfaceVariant": "#5c5f77",
-        "mOutline": "#9ca0b0",
-        "mShadow": "#dce0e8",
-        "terminal": {
-          "background": "#eff1f5",
-          "foreground": "#4c4f69",
-          "cursor": "#4c4f69",
-          "cursorText": "#eff1f5",
-          "selectionBackground": "#4c4f69",
-          "selectionForeground": "#eff1f5",
-          "normal": {
-            "black": "#5c5f77",
-            "red": "#d20f39",
-            "green": "#40a02b",
-            "yellow": "#df8e1d",
-            "blue": "#1e66f5",
-            "magenta": "#8839ef",
-            "cyan": "#179299",
-            "white": "#acb0be"
-          },
-          "bright": {
-            "black": "#6c6f85",
-            "red": "#d20f39",
-            "green": "#40a02b",
-            "yellow": "#df8e1d",
-            "blue": "#1e66f5",
-            "magenta": "#8839ef",
-            "cyan": "#179299",
-            "white": "#4c4f69"
-          }
-        }
-      }
-    }
-  '';
-
-  # Noctalia rewrites this file, so install a writable copy after Home Manager unlinks old files.
-  home.activation.ensureNoctaliaSettings = lib.hm.dag.entryBetween ["reloadSystemd"] ["linkGeneration"] ''
-    run install -Dm644 ${noctaliaSettingsFile} "$HOME/.config/noctalia/settings.json"
-  '';
+  xdg.configFile."noctalia/theme.toml".source = (pkgs.formats.toml {}).generate "noctalia-catppuccin.toml" {
+    theme = {
+      mode = "dark";
+      source = "builtin";
+      builtin = "Catppuccin";
+    };
+    bar.default = {
+      position = "bottom";
+      start = ["launcher" "wallpaper" "clock" "sysmon" "active_window" "media"];
+      center = ["workspaces"];
+      end = ["tray" "notifications" "battery" "volume" "brightness" "control-center" "session"];
+    };
+    wallpaper = {
+      enabled = true;
+      directory = "${config.home.homeDirectory}/Pictures/Wallpapers";
+    };
+    nightlight = {
+      enabled = true;
+      force = true;
+      temperature_night = 3000;
+    };
+  };
 }

@@ -2,16 +2,15 @@
   description = "Reusable NixOS and Home Manager modules";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia.url = "github:noctalia-dev/noctalia/legacy-v4";
   };
 
   outputs = inputs @ {
@@ -24,11 +23,6 @@
     pkgs = import nixpkgs {
       inherit system;
       config.allowUnfree = true;
-    };
-    refreshNoctaliaSnapshot = pkgs.writeShellApplication {
-      name = "refresh-noctalia-snapshot";
-      runtimeInputs = with pkgs; [coreutils jq];
-      text = builtins.readFile ./scripts/refresh-noctalia-snapshot.sh;
     };
   in {
     nixosModules = {
@@ -50,15 +44,10 @@
       desktopI3 = import ./home/desktop-i3.nix;
       classicI3 = import ./home/classic-i3.nix;
       waylandBase = import ./home/wayland-base.nix;
-      desktopBase = {
-        imports = [
-          inputs.noctalia.homeModules.default
-          (import ./home/desktop-base.nix {inherit inputs;})
-        ];
-      };
+      desktopBase = import ./home/desktop-base.nix;
       themeCatppuccin = import ./home/themes/catppuccin.nix;
       themeKanagawaDragon = import ./home/themes/kanagawa-dragon.nix;
-      desktop = import ./home/desktop.nix {inherit inputs;};
+      desktop = import ./home/desktop.nix;
       firefox = import ./home/firefox.nix;
     };
 
@@ -189,10 +178,9 @@
         }).activationPackage;
     };
 
-    packages.${system}.refreshNoctaliaSnapshot = refreshNoctaliaSnapshot;
     formatter.${system} = pkgs.alejandra;
     devShells.${system}.default = pkgs.mkShellNoCC {
-      packages = [pkgs.alejandra pkgs.shellcheck refreshNoctaliaSnapshot];
+      packages = [pkgs.alejandra pkgs.shellcheck];
     };
   };
 }

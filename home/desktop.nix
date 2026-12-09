@@ -1,7 +1,6 @@
-{inputs}: {
+{...}: {
   imports = [
-    inputs.noctalia.homeModules.default
-    (import ./desktop-base.nix {inherit inputs;})
+    ./desktop-base.nix
     ./themes/catppuccin.nix
   ];
 }

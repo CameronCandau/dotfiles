@@ -8,7 +8,7 @@ layout belong in a separate private deployment flake.
 
 - `nixosModules.desktop`: Niri, GDM/GNOME, and desktop portals
 - `nixosModules.firefoxPolicies`: Firefox privacy and enterprise policies
-- `homeModules.desktopBase`: Niri behavior, Noctalia, and desktop launchers
+- `homeModules.desktopBase`: Niri behavior, Noctalia v5 from Nixpkgs, and desktop launchers
 - `homeModules.themeCatppuccin`: Catppuccin styling for Noctalia, GTK, Qt, terminals, and launchers
 - `homeModules.themeKanagawaDragon`: Kanagawa Dragon styling for Noctalia, GTK, Qt, terminals, and launchers
 - `homeModules.desktop`: compatibility bundle containing the base and Catppuccin theme
@@ -69,10 +69,4 @@ Run `firefox-profile-launcher` to select a native Firefox profile with Fuzzel.
 nix fmt -- --check .
 nix flake check --no-build
 nix flake check
-```
-
-Refresh the tracked Noctalia settings snapshot with:
-
-```bash
-nix develop -c refresh-noctalia-snapshot
 ```
